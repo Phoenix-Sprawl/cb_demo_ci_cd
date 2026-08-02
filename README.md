@@ -7,9 +7,9 @@ The catalog is chosen by the `APP_ENV` variable:
 
 | APP_ENV | Catalog   |
 |---------|-----------|
-| `dev`   | `hrb_dev` |
-| `uat`   | `hrb_uat` |
-| `prod`  | `hrb_prod`|
+| `dev`   | `cicd_dev` |
+| `uat`   | `cicd_uat` |
+| `prod`  | `cicd_prod`|
 
 <<<<<<< HEAD
 ## Run locally
@@ -23,7 +23,7 @@ export DATABRICKS_HOST="adb-xxxx.azuredatabricks.net"
 export DATABRICKS_HTTP_PATH="/sql/1.0/warehouses/xxxx"
 export DATABRICKS_TOKEN="dapi..."
 
-export APP_ENV=dev        # reads hrb_dev
+export APP_ENV=dev        # reads cicd_dev
 hr-analytics
 ```
 
@@ -48,7 +48,7 @@ $env:DATABRICKS_HOST="adb-xxxx.azuredatabricks.net"    # macOS/Linux: export DAT
 $env:DATABRICKS_HTTP_PATH="/sql/1.0/warehouses/xxxx"   # macOS/Linux: export DATABRICKS_HTTP_PATH="/sql/1.0/warehouses/xxxx"
 $env:DATABRICKS_TOKEN="dapi..."                        # macOS/Linux: export DATABRICKS_TOKEN="dapi..."
 
-$env:APP_ENV="dev"                         # macOS/Linux: export APP_ENV=dev   (reads hrb_dev)
+$env:APP_ENV="dev"                         # macOS/Linux: export APP_ENV=dev   (reads cicd_dev)
 hr-analytics
 ```
 
