@@ -13,11 +13,11 @@ concurrency:
 jobs:
 
   run-dev:
-    name: Run against DEV (hrb_dev)
+    name: Run against DEV (cicd_dev)
     runs-on: ubuntu-latest
     environment: dev
     env:
-      APP_ENV: dev                                   # <-- picks the hrb_dev catalog
+      APP_ENV: dev                                   # <-- picks the cicd_dev catalog
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
@@ -27,11 +27,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e .
-      - name: Read data from hrb_dev
+      - name: Read data from cicd_dev
         run: hr-analytics
 
   run-uat:
-    name: Run against UAT (hrb_uat)
+    name: Run against UAT (cicd_uat)
     needs: run-dev
     runs-on: ubuntu-latest
     environment: uat                                 # <-- Required reviewers = approval gate
@@ -46,11 +46,11 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e .
-      - name: Read data from hrb_uat
+      - name: Read data from cicd_uat
         run: hr-analytics
 
   run-prod:
-    name: Run against PROD (hrb_prod)
+    name: Run against PROD (cicd_prod)
     needs: run-uat
     runs-on: ubuntu-latest
     environment: prod                                # <-- Required reviewers = approval gate
@@ -65,5 +65,5 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -e .
-      - name: Read data from hrb_prod
+      - name: Read data from cicd_prod
         run: hr-analytics
