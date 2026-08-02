@@ -10,9 +10,9 @@ import os
 
 # Which Databricks catalog each environment reads from.
 CATALOG_BY_ENV = {
-    "dev": "hrb_dev",
-    "uat": "hrb_uat",
-    "prod": "hrb_prod",
+    "dev": "cicd_dev",
+    "uat": "cicd_uat",
+    "prod": "cicd_prod",
 }
 
 
@@ -43,5 +43,5 @@ def get_table() -> str:
 
 
 def get_table_fqn(env: str | None = None) -> str:
-    """Fully-qualified name: catalog.schema.table (e.g. hrb_dev.hr.employees)."""
+    """Fully-qualified name: catalog.schema.table (e.g. cicd_dev.hr.employees)."""
     return f"{get_catalog(env)}.{get_schema()}.{get_table()}"

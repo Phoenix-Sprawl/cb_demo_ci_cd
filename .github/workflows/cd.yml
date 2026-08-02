@@ -36,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: uat                                 # <-- Required reviewers = approval gate
     env:
-      APP_ENV: uat                                   # <-- picks the hrb_uat catalog
+      APP_ENV: uat                                   # <-- picks the cicd_uat catalog
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
@@ -55,7 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: prod                                # <-- Required reviewers = approval gate
     env:
-      APP_ENV: prod                                  # <-- picks the hrb_prod catalog
+      APP_ENV: prod                                  # <-- picks the cicd_prod catalog
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_HTTP_PATH: ${{ secrets.DATABRICKS_HTTP_PATH }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
